@@ -21,4 +21,8 @@ public static class ErrorCodes
     /// Something did not pass validation checks.
     /// </summary>
     public const string NotValid = "NOT_VALID";
+    /// <summary>
+    /// A requested activity was not allowed.
+    /// </summary>
+    public const string NotAllowed = "NOT_ALLOWED";
 }

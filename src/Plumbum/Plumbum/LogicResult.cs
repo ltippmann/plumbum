@@ -38,6 +38,14 @@ public static class LogicResult
     /// <returns>A successful <see cref="ILogicResult{T}"/> with a value of <paramref name="value"/>.</returns>
     public static ILogicResult<T> Success<T>(T value) => new LogicSuccess<T> { Value = value };
 
+    /// <summary>
+    /// Return a new <see cref="ILogicSuccess{T}"/> with a value of <paramref name="value"/>.
+    /// </summary>
+    /// <typeparam name="T">The type of value the <see cref="ILogicResult{T}"/> presents.</typeparam>
+    /// <param name="value">The value the <see cref="ILogicSuccess{T}"/> presents.</param>
+    /// <returns>A successful <see cref="ILogicResult{T}"/> with a value of <paramref name="value"/>.</returns>
+    public static async Task<ILogicResult<T>> Success<T>(Task<T> value) => new LogicSuccess<T> { Value = await value };
+
 
     // Errors
 

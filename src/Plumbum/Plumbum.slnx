@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/Plumbum.EntityFramework.UnitTests/Plumbum.EntityFramework.UnitTests.csproj" />
+    <Project Path="Tests/Plumbum.UnitTests/Plumbum.UnitTests.csproj" />
+    <Project Path="Tests/Plumbum.WebApi.UnitTests/Plumbum.WebApi.UnitTests.csproj" />
+  </Folder>
+  <Project Path="Plumbum.EntityFramework/Plumbum.EntityFramework.csproj" />
+  <Project Path="Plumbum.WebApi/Plumbum.WebApi.csproj" />
+  <Project Path="Plumbum/Plumbum.csproj" />
+</Solution>
