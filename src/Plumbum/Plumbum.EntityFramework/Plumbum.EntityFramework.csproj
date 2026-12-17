@@ -27,10 +27,10 @@
 	<PropertyGroup>
 		<Product>Plumbum</Product>
 		<Authors>Luke Tippmann</Authors>
-		<Description>Plumbum is an implementation of the result pattern and a collection of extension methods for chaining programming logic in a concise way</Description>
+		<Description>Extensions for using Plumbum and EntityFramework Core together.</Description>
 		<Copyright>Copyright(c) Luke Tippmann 2025</Copyright>
 		<NeutralLanguage>en-US</NeutralLanguage>
-		<PackageTags>pipe result monad</PackageTags>
+		<PackageTags>pipe result monad entityframework repositorybase</PackageTags>
 		<PackageReadmeFile>readme.md</PackageReadmeFile>
 		<PackageIcon>logo.png</PackageIcon>
 		<PackageProjectUrl>https://github.com/ltippmann/plumbum</PackageProjectUrl>
