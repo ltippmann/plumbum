@@ -68,6 +68,9 @@ public class LogicResultFilter(IList<Func<ILogicResult, object?>> customFilters)
         // If the ErrorCode is NOT_FOUND we return a 404.
         if (error.ErrorCode == ErrorCodes.NotFound)
             return Results.NotFound(error.ErrorMessage);
+        if (error.ErrorCode == ErrorCodes.NotValid)
+            return Results.NotFound(error.ErrorMessage);
+
         // Everything else gets a generic 400 response with whatever info is in ErrorMessage.
         else
             return Results.Problem(title: "Error", detail: error.ErrorMessage, statusCode: StatusCodes.Status400BadRequest);

@@ -25,4 +25,8 @@ public static class ErrorCodes
     /// A requested activity was not allowed.
     /// </summary>
     public const string NotAllowed = "NOT_ALLOWED";
+    /// <summary>
+    /// A requested activity would have created a duplicate.
+    /// </summary>
+    public const string NotUnique = "NOT_UNIQUE";
 }

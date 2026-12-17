@@ -145,7 +145,6 @@ public static class LogicResult
     public static ILogicResult<T> NotFound<T>(string? errorMessage = null, string? entityType = null)
         => Error<T>(ErrorCodes.NotFound, errorMessage, entityType ?? typeof(T).Name);
 
-
     /// <summary>
     /// Returns a new <see cref="ILogicError"/> with an <see cref="ILogicError.ErrorCode">ErrorCode</see> of <see cref="ErrorCodes.NotValid"/>.
     /// </summary>
@@ -163,6 +162,42 @@ public static class LogicResult
     /// <returns>A new instance of <see cref="ILogicError{T}"/>.</returns>
     public static ILogicResult<T> NotValid<T>(string? errorMessage = null, string? entityType = null)
         => Error<T>(ErrorCodes.NotValid, errorMessage, entityType ?? typeof(T).Name);
+
+    /// <summary>
+    /// Returns a new <see cref="ILogicError"/> with an <see cref="ILogicError.ErrorCode">ErrorCode</see> of <see cref="ErrorCodes.NotAllowed"/>.
+    /// </summary>
+    /// <param name="errorMessage">An optional human readable description of the error.</param>
+    /// <param name="entityType">An optional name of the entity type the error relates to.</param>
+    /// <returns>A new instance of <see cref="ILogicError"/>.</returns>
+    public static ILogicResult NotAllowed(string? errorMessage = null, string? entityType = null)
+        => Error(ErrorCodes.NotAllowed, errorMessage, entityType);
+
+    /// <summary>
+    /// Returns a new <see cref="ILogicError{T}"/> with an <see cref="ILogicError.ErrorCode">ErrorCode</see> of <see cref="ErrorCodes.NotAllowed"/>.
+    /// </summary>
+    /// <param name="errorMessage">An optional human readable description of the error.</param>
+    /// <param name="entityType">An optional name of the entity type the error relates to. Defaults to <see langword="typeof"/>(<typeparamref name="T"/>).<see cref="System.Reflection.MemberInfo.Name">Name</see> if not specified.</param>
+    /// <returns>A new instance of <see cref="ILogicError{T}"/>.</returns>
+    public static ILogicResult<T> NotAllowed<T>(string? errorMessage = null, string? entityType = null)
+        => Error<T>(ErrorCodes.NotAllowed, errorMessage, entityType ?? typeof(T).Name);
+
+    /// <summary>
+    /// Returns a new <see cref="ILogicError"/> with an <see cref="ILogicError.ErrorCode">ErrorCode</see> of <see cref="ErrorCodes.NotUnique"/>.
+    /// </summary>
+    /// <param name="errorMessage">An optional human readable description of the error.</param>
+    /// <param name="entityType">An optional name of the entity type the error relates to.</param>
+    /// <returns>A new instance of <see cref="ILogicError"/>.</returns>
+    public static ILogicResult NotUnique(string? errorMessage = null, string? entityType = null)
+        => Error(ErrorCodes.NotUnique, errorMessage, entityType);
+
+    /// <summary>
+    /// Returns a new <see cref="ILogicError{T}"/> with an <see cref="ILogicError.ErrorCode">ErrorCode</see> of <see cref="ErrorCodes.NotUnique"/>.
+    /// </summary>
+    /// <param name="errorMessage">An optional human readable description of the error.</param>
+    /// <param name="entityType">An optional name of the entity type the error relates to. Defaults to <see langword="typeof"/>(<typeparamref name="T"/>).<see cref="System.Reflection.MemberInfo.Name">Name</see> if not specified.</param>
+    /// <returns>A new instance of <see cref="ILogicError{T}"/>.</returns>
+    public static ILogicResult<T> NotUnique<T>(string? errorMessage = null, string? entityType = null)
+        => Error<T>(ErrorCodes.NotUnique, errorMessage, entityType ?? typeof(T).Name);
 
 
     // Try methods
