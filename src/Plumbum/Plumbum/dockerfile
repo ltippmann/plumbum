@@ -1,0 +1,33 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS restore
+WORKDIR /src
+ARG UseLocalProjectReference=false
+COPY ./Plumbum/Plumbum.csproj ./Plumbum/
+COPY ./Tests/Plumbum.UnitTests/Plumbum.UnitTests.csproj ./Tests/Plumbum.UnitTests/
+RUN echo UseLocalProjectReference is ${UseLocalProjectReference}
+RUN dotnet restore \
+    --locked-mode \
+    ./Tests/Plumbum.UnitTests/Plumbum.UnitTests.csproj
+
+FROM restore AS source
+COPY ./Plumbum ./Plumbum
+COPY ./Tests/Plumbum.UnitTests ./Tests/Plumbum.UnitTests
+
+FROM source AS test
+ARG Configuration=Debug
+ENV Configuration=$Configuration
+CMD dotnet test ./Tests/Plumbum.UnitTests \
+    --configuration ${Configuration} \
+    --no-restore \
+    --logger "console;verbosity=detailed" \
+    --logger "trx" \
+    --results-directory:./TestResults
+
+FROM restore AS build
+ARG Configuration=Release
+RUN dotnet publish Plumbum/Plumbum.csproj \
+    --configuration "$Configuration" \
+    --no-restore \
+    --output /app/publish
+
+FROM scratch AS publish
+COPY  --from=build /app/publish .

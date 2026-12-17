@@ -1,0 +1,51 @@
+# Project specific ignores
+Plumbum/dockerfile
+Plumbum/*.ps1
+
+# Build artifacts & caches
+**/bin/
+**/obj/
+**/out/
+**/publish/
+**/TestResults/
+**/coverage/
+
+# IDE & Editor files
+**/.vs/
+**/.vscode/
+**/.idea/
+**/*.user
+**/*.suo
+**/*.userosscache
+**/*.sln.docstates
+**/.DS_Store
+**/Thumbs.db
+
+# Version Control & CI
+**/.git/
+**/.gitignore
+**/.gitattributes
+**/.github/
+
+# Docker files (prevents unnecessary layer cache invalidation)
+**/Dockerfile*
+**/.dockerignore
+**/docker-compose*
+
+# Local secrets & environment files
+**/.env
+**/.env.*
+**/appsettings.Development.json
+**/appsettings.Local.json
+**/*.pfx
+**/*.key
+
+# Frontend / Node assets (if applicable)
+**/node_modules/
+**/npm-debug.log*
+
+# Logs & temporary files
+**/*.log
+**/tmp/
+**/temp/
+
