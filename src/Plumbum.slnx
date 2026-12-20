@@ -1,23 +1,6 @@
 <Solution>
-  <Configurations>
-    <BuildType Name="Debug" />
-    <BuildType Name="Local" />
-    <BuildType Name="Release" />
-  </Configurations>
   <Folder Name="/Tests/">
-    <Project Path="Tests/Plumbum.EntityFramework.UnitTests/Plumbum.EntityFramework.UnitTests.csproj">
-      <BuildType Solution="Local|*" Project="Debug" />
-    </Project>
-    <Project Path="Tests/Plumbum.UnitTests/Plumbum.UnitTests.csproj">
-      <BuildType Solution="Local|*" Project="Debug" />
-    </Project>
-    <Project Path="Tests/Plumbum.WebApi.UnitTests/Plumbum.WebApi.UnitTests.csproj">
-      <BuildType Solution="Local|*" Project="Debug" />
-    </Project>
+    <Project Path="Tests/Plumbum.UnitTests/Plumbum.UnitTests.csproj"/>
   </Folder>
-  <Project Path="Plumbum.EntityFramework/Plumbum.EntityFramework.csproj" />
-  <Project Path="Plumbum.WebApi/Plumbum.WebApi.csproj" />
-  <Project Path="Plumbum/Plumbum.csproj">
-    <BuildType Solution="Local|*" Project="Debug" />
-  </Project>
+  <Project Path="Plumbum/Plumbum.csproj"/>
 </Solution>

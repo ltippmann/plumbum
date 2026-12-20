@@ -1,8 +1,10 @@
+ARG UseLocalProjectReference=false
+
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS restore
 WORKDIR /src
-ARG UseLocalProjectReference=false
 COPY ./Plumbum/Plumbum.csproj ./Plumbum/
 COPY ./Tests/Plumbum.UnitTests/Plumbum.UnitTests.csproj ./Tests/Plumbum.UnitTests/
+ARG UseLocalProjectReference
 RUN echo UseLocalProjectReference is ${UseLocalProjectReference}
 RUN dotnet restore \
     --locked-mode \

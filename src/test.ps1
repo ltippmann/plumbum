@@ -3,13 +3,13 @@ param(
     [switch]$UseLocalReferences
 )
 
-$working_dir = "$PSScriptRoot/.."
+$working_dir = "$PSScriptRoot"
 $bld_dir = "$working_dir/bld"
 Push-Location $working_dir
 
 New-Item -ItemType Directory -Path $bld_dir -Force | Out-Null
 
-$unittests_iid_path = "$bld_dir/plumbum.unittests.iid"
+$unittests_iid_path = "$bld_dir/unittests.iid"
 
 docker build `
     -f ./Plumbum/dockerfile `
